@@ -215,6 +215,11 @@ hr.div{border:none;border-top:1px solid var(–border);margin:20px 0;}
 .page-title span,.home-title span{color:#f59e0b;}
 .result-name{color:#f59e0b;}
 .nav-logo{color:#ffffbb !important;}
+.breadcrumb{max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:13px;color:rgba(255,255,255,0.6);}
+.breadcrumb a{color:#ffffbb;text-decoration:none;cursor:pointer;}
+.breadcrumb a:hover{text-decoration:underline;}
+.breadcrumb .bc-sep{margin:0 6px;opacity:.5;}
+.breadcrumb .bc-cur{color:rgba(255,255,255,0.85);}
 
 /* ── HAMBURGER MENU ── */
 .hamburger{background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;flex-shrink:0;}
@@ -362,7 +367,7 @@ hr.div{border:none;border-top:1px solid var(–border);margin:20px 0;}
         </svg>
       </div>
       <h1 class="ob-title" id="ob-title">Welcome to Zi-Bee Reads!</h1>
-      <p class="ob-sub" id="ob-sub">Your personal reading companion. Sign up or log in to get started.</p>
+      <p class="ob-sub" id="ob-sub">Your personal reading companion. Create your free account in seconds.</p>
     </div>
 
     <div class="auth-tabs">
@@ -388,14 +393,6 @@ hr.div{border:none;border-top:1px solid var(–border);margin:20px 0;}
       <label class="ob-label">Email Address</label>
       <input class="ob-input" id="su-email" type="email" placeholder="e.g. amara@email.com"/>
 
-      <label class="ob-label">Password</label>
-      <div class="ob-input-wrap">
-        <input class="ob-input" id="su-password" type="password" placeholder="Min 8 chars, A-Z, 0-9, symbol" oninput="checkPwdStrength(this.value)"/>
-        <button class="ob-eye" onclick="togglePwd('su-password',this)">👁</button>
-      </div>
-      <div class="pwd-strength"><div class="pwd-strength-fill" id="pwd-fill"></div></div>
-      <span class="pwd-label" id="pwd-label" style="color:rgba(255,255,255,0.3);">Enter a password</span>
-
       <button class="ob-btn" onclick="doSignUp()">Create Account 📚</button>
       <p class="ob-privacy">By signing up you agree to our <span style="color:#f59e0b;cursor:pointer;" onclick="showFromDrawer('privacy')">Privacy Policy</span> and <span style="color:#f59e0b;cursor:pointer;" onclick="showFromDrawer('terms')">Terms of Use</span>.</p>
     </div>
@@ -405,39 +402,11 @@ hr.div{border:none;border-top:1px solid var(–border);margin:20px 0;}
       <label class="ob-label">Email Address</label>
       <input class="ob-input" id="li-email" type="email" placeholder="e.g. amara@email.com"/>
 
-      <label class="ob-label">Password</label>
-      <div class="ob-input-wrap">
-        <input class="ob-input" id="li-password" type="password" placeholder="Your password"/>
-        <button class="ob-eye" onclick="togglePwd('li-password',this)">👁</button>
-      </div>
-      <span class="forgot-link" onclick="doForgotPassword()">Forgot password?</span>
+      <button class="ob-btn" onclick="doMagicLink()">Email me a login link ✉️</button>
+      <p class="ob-privacy" style="margin-top:10px;">We'll email you a one-tap link. No password needed.</p>
 
-      <button class="ob-btn" onclick="doLogin()">Log In 📚</button>
       <span style="color:#f59e0b;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline;text-align:center;display:block;margin-top:12px;" onclick="switchAuth('signup')">Don't have an account? Sign up</span>
     </div>
-
-  <!-- RESET PASSWORD SCREEN -->
-  <div id="reset-password-screen" style="display:none;" class="ob-form">
-    <div style="text-align:center;margin-bottom:24px;">
-      <div style="font-size:48px;margin-bottom:12px;">🔐</div>
-      <h2 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:#F5A800;margin-bottom:8px;">Set New Password</h2>
-      <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.6;">Choose a strong new password for your Zi-Bee Reads account.</p>
-    </div>
-    <div class="auth-msg" id="reset-msg"></div>
-    <label class="ob-label">New Password</label>
-    <div class="ob-input-wrap">
-      <input class="ob-input" id="reset-password" type="password" placeholder="Min 8 chars, A-Z, 0-9, symbol" oninput="checkPwdStrength(this.value)"/>
-      <button class="ob-eye" onclick="togglePwd('reset-password',this)">👁</button>
-    </div>
-    <div class="pwd-strength"><div class="pwd-strength-fill" id="pwd-fill-reset"></div></div>
-    <span class="pwd-label" id="pwd-label-reset" style="color:rgba(255,255,255,0.3);">Enter a password</span>
-    <label class="ob-label">Confirm New Password</label>
-    <div class="ob-input-wrap">
-      <input class="ob-input" id="reset-password-confirm" type="password" placeholder="Repeat your password"/>
-      <button class="ob-eye" onclick="togglePwd('reset-password-confirm',this)">👁</button>
-    </div>
-    <button class="ob-btn" onclick="doResetPassword()">Update Password 🔐</button>
-  </div>
 
   </div>
 </div>
@@ -480,7 +449,7 @@ hr.div{border:none;border-top:1px solid var(–border);margin:20px 0;}
       <button class="hamburger" id="hamburger" onclick="toggleDrawer()">
         <span></span><span></span><span></span>
       </button>
-      <div class="nav-logo"><img src="https://res.cloudinary.com/dhudiirqu/image/upload/v1779470909/db661901-1bf0-4ac5-ae4f-8e04fa48f46a_jankut.png" width="26" height="26" style="vertical-align:middle;margin-right:6px;border-radius:4px;" alt="Zi-Bee"/> Zi-Bee Reads</div>
+      <div class="nav-logo" role="link" tabindex="0" title="Back to home" style="cursor:pointer;" onclick="goHome()" onkeydown="if(event.key==='Enter')goHome()"><img src="https://res.cloudinary.com/dhudiirqu/image/upload/v1779470909/db661901-1bf0-4ac5-ae4f-8e04fa48f46a_jankut.png" width="26" height="26" style="vertical-align:middle;margin-right:6px;border-radius:4px;" alt="Zi-Bee"/> Zi-Bee Reads</div>
     </div>
     <select class="lang-sel" onchange="setLang(this.value)" id="langSel">
       <option value="en">🇬🇧 English</option>
@@ -500,6 +469,8 @@ hr.div{border:none;border-top:1px solid var(–border);margin:20px 0;}
     </select>
   </div>
 </nav>
+
+<nav id="breadcrumb" class="breadcrumb" aria-label="Breadcrumb" style="display:none;"></nav>
 
 <!-- HOME -->
 
@@ -1597,6 +1568,17 @@ function showFromDrawer(id){
   show(id);
 }
 
+function goHome(){ show('home'); window.scrollTo({top:0,behavior:'smooth'}); }
+const BC_T={"en": {"home": "Home", "library": "Free Library", "rec": "Discover Books", "tracker": "Reading Tracker", "quiz": "Quiz", "picks": "Zi-Bee Picks", "challenge": "30-Day Challenge", "about": "About", "privacy": "Privacy Policy", "terms": "Terms", "profile": "Profile", "back": "Back to home"}, "fr": {"home": "Accueil", "library": "Bibliothèque gratuite", "rec": "Découvrir des livres", "tracker": "Suivi de lecture", "quiz": "Quiz", "picks": "Zi-Bee Picks", "challenge": "Défi de 30 jours", "about": "À propos", "privacy": "Politique de confidentialité", "terms": "Conditions", "profile": "Profil", "back": "Retour à l'accueil"}, "es": {"home": "Inicio", "library": "Biblioteca gratuita", "rec": "Descubrir libros", "tracker": "Registro de lectura", "quiz": "Quiz", "picks": "Zi-Bee Picks", "challenge": "Reto de 30 días", "about": "Acerca de", "privacy": "Política de privacidad", "terms": "Términos", "profile": "Perfil", "back": "Volver al inicio"}, "pt": {"home": "Início", "library": "Biblioteca gratuita", "rec": "Descobrir livros", "tracker": "Registro de leitura", "quiz": "Quiz", "picks": "Zi-Bee Picks", "challenge": "Desafio de 30 dias", "about": "Sobre", "privacy": "Política de privacidade", "terms": "Termos", "profile": "Perfil", "back": "Voltar ao início"}, "sw": {"home": "Mwanzo", "library": "Maktaba Bila Malipo", "rec": "Gundua Vitabu", "tracker": "Kifuatiliaji cha Usomaji", "quiz": "Maswali", "picks": "Zi-Bee Picks", "challenge": "Changamoto ya Siku 30", "about": "Kuhusu", "privacy": "Sera ya Faragha", "terms": "Masharti", "profile": "Wasifu", "back": "Rudi mwanzo"}, "ar": {"home": "الرئيسية", "library": "المكتبة المجانية", "rec": "اكتشف الكتب", "tracker": "متتبع القراءة", "quiz": "اختبار", "picks": "Zi-Bee Picks", "challenge": "تحدي 30 يومًا", "about": "حول", "privacy": "سياسة الخصوصية", "terms": "الشروط", "profile": "الملف الشخصي", "back": "العودة إلى الرئيسية"}, "ja": {"home": "ホーム", "library": "無料ライブラリ", "rec": "本を探す", "tracker": "読書記録", "quiz": "クイズ", "picks": "Zi-Bee Picks", "challenge": "30日チャレンジ", "about": "私たちについて", "privacy": "プライバシーポリシー", "terms": "利用規約", "profile": "プロフィール", "back": "ホームに戻る"}, "zh": {"home": "首页", "library": "免费图书馆", "rec": "发现好书", "tracker": "阅读记录", "quiz": "测验", "picks": "Zi-Bee Picks", "challenge": "30天挑战", "about": "关于我们", "privacy": "隐私政策", "terms": "条款", "profile": "个人资料", "back": "返回首页"}, "id": {"home": "Beranda", "library": "Perpustakaan Gratis", "rec": "Temukan Buku", "tracker": "Pelacak Bacaan", "quiz": "Kuis", "picks": "Zi-Bee Picks", "challenge": "Tantangan 30 Hari", "about": "Tentang", "privacy": "Kebijakan Privasi", "terms": "Ketentuan", "profile": "Profil", "back": "Kembali ke beranda"}, "it": {"home": "Home", "library": "Biblioteca gratuita", "rec": "Scopri libri", "tracker": "Diario di lettura", "quiz": "Quiz", "picks": "Zi-Bee Picks", "challenge": "Sfida di 30 giorni", "about": "Chi siamo", "privacy": "Informativa sulla privacy", "terms": "Termini", "profile": "Profilo", "back": "Torna alla home"}, "de": {"home": "Startseite", "library": "Kostenlose Bibliothek", "rec": "Bücher entdecken", "tracker": "Lese-Tracker", "quiz": "Quiz", "picks": "Zi-Bee Picks", "challenge": "30-Tage-Challenge", "about": "Über uns", "privacy": "Datenschutzerklärung", "terms": "Nutzungsbedingungen", "profile": "Profil", "back": "Zurück zur Startseite"}, "ko": {"home": "홈", "library": "무료 도서관", "rec": "책 찾아보기", "tracker": "독서 기록", "quiz": "퀴즈", "picks": "Zi-Bee Picks", "challenge": "30일 챌린지", "about": "소개", "privacy": "개인정보 처리방침", "terms": "이용약관", "profile": "프로필", "back": "홈으로 돌아가기"}, "hi": {"home": "होम", "library": "मुफ़्त पुस्तकालय", "rec": "किताबें खोजें", "tracker": "पढ़ाई ट्रैकर", "quiz": "क्विज़", "picks": "Zi-Bee Picks", "challenge": "30-दिन की चुनौती", "about": "हमारे बारे में", "privacy": "गोपनीयता नीति", "terms": "नियम और शर्तें", "profile": "प्रोफ़ाइल", "back": "होम पर वापस जाएँ"}, "ha": {"home": "Gida", "library": "Ɗakin Karatu Kyauta", "rec": "Gano Littattafai", "tracker": "Mai Bin Diddigin Karatu", "quiz": "Tambayoyi", "picks": "Zi-Bee Picks", "challenge": "Ƙalubalen Kwana 30", "about": "Game da Mu", "privacy": "Manufar Sirri", "terms": "Sharuɗɗa", "profile": "Bayani", "back": "Koma gida"}};
+function bcT(k){ return (BC_T[lang]&&BC_T[lang][k])||BC_T.en[k]||k; }
+function renderBreadcrumb(id){
+  const bc=document.getElementById('breadcrumb');
+  if(!bc)return;
+  const logo=document.querySelector('.nav-logo'); if(logo)logo.title=bcT('back');
+  if(id==='home'||!BC_T.en[id]){bc.style.display='none';bc.innerHTML='';return;}
+  bc.innerHTML='<a onclick="goHome()" role="link" tabindex="0" onkeydown="if(event.key===\'Enter\')goHome()">'+bcT('home')+'</a><span class="bc-sep">›</span><span class="bc-cur" aria-current="page">'+bcT(id)+'</span>';
+  bc.style.display='block';
+}
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+id).classList.add('active');
@@ -1607,6 +1589,7 @@ function show(id){
     const del=document.getElementById('drawer-'+t);
     if(del)del.classList.remove('active');
   });
+  renderBreadcrumb(id);
   const activeTab=document.getElementById('tab-'+id);
   if(activeTab)activeTab.classList.add('active');
   const activeDrawer=document.getElementById('drawer-'+id);
@@ -1676,6 +1659,7 @@ function applyTranslations(){
   document.getElementById('rew-15-sub').textContent=L.rew_sub(15);
   document.getElementById('rew-30-sub').textContent=L.rew_sub(30);
   renderChallenge();
+  const _a=document.querySelector('.screen.active'); if(_a)renderBreadcrumb(_a.id.replace('screen-',''));
 }
 
 // ── FREE LIBRARY ──────────────────────────────────────────────────────────────
@@ -2393,72 +2377,17 @@ function showAuthMsg(msg,type){
   el.style.display=msg?'block':'none';
 }
 
-function togglePwd(id,btn){
-  const inp=document.getElementById(id);
-  inp.type=inp.type==='password'?'text':'password';
-  btn.textContent=inp.type==='password'?'👁':'🙈';
-}
 
 
-async function doResetPassword(){
-  const pwd=document.getElementById('reset-password').value;
-  const confirm=document.getElementById('reset-password-confirm').value;
-  const msgEl=document.getElementById('reset-msg');
-
-  // Validation
-  const resetPwdOk=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$/.test(pwd);
-  if(!resetPwdOk){
-    msgEl.textContent='Password must be 8+ characters with uppercase, lowercase, number and symbol (e.g. Abc123!).';
-    msgEl.className='auth-msg error';msgEl.style.display='block';return;
-  }
-  if(pwd!==confirm){
-    msgEl.textContent='Passwords do not match. Please try again.';
-    msgEl.className='auth-msg error';msgEl.style.display='block';return;
-  }
-
-  msgEl.textContent='Updating your password…';
-  msgEl.className='auth-msg success';msgEl.style.display='block';
-
-  try{
-    const r=await supaXHR('/auth/v1/user','PUT',{password:pwd},authToken);
-    if(r.status===200){
-      msgEl.textContent='Password updated successfully! Logging you in…';
-      // Get user and log in
-      const ur=await supaXHR('/auth/v1/user','GET',null,authToken);
-      if(ur.status===200&&ur.data.id){
-        const meta=ur.data.user_metadata||{};
-        const name=meta.name||ur.data.email.split('@')[0];
-        const age_group=meta.age_group||'18+';
-        const email=ur.data.email;
-        const userData={id:ur.data.id,email,name,age_group,created_at:ur.data.created_at};
-        localStorage.setItem('zibee_token',authToken);
-        localStorage.setItem('zibee_user',JSON.stringify(userData));
-        profile={name,email,ageGroup:age_group};
-        setTimeout(()=>{
-          document.getElementById('onboarding').classList.add('hidden');
-          document.getElementById('reset-password-screen').style.display='none';
-          document.getElementById('app').style.display='block';
-          initApp();
-        },1500);
-      }
-    }else{
-      msgEl.textContent=r.data.error_description||r.data.msg||'Update failed. Please try again.';
-      msgEl.className='auth-msg error';
-    }
-  }catch(e){
-    msgEl.textContent='Connection error. Please try again.';
-    msgEl.className='auth-msg error';
-  }
-}
 
 async function doSignUp(){
   const name=document.getElementById('su-name').value.trim();
   const email=document.getElementById('su-email').value.trim();
-  const password=document.getElementById('su-password').value;
   if(!name){showAuthMsg('Please enter your name.','error');return;}
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthMsg('Please enter a valid email.','error');return;}
-  const pwdValid=/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$/.test(password);
-  if(!pwdValid){showAuthMsg('Password must be 8+ characters with uppercase, lowercase, number and symbol (e.g. Abc123!).','error');return;}
+  // No password for the user: a long random one is created behind the scenes. They sign in on new devices with an emailed link.
+  const rnd=new Uint8Array(24);crypto.getRandomValues(rnd);
+  const password='Zb1!'+Array.from(rnd,b=>b.toString(16).padStart(2,'0')).join('');
   showAuthMsg('Creating your account…','success');
   try{
     const r=await supaXHR('/auth/v1/signup','POST',{email,password,data:{name,age_group:selectedAge}});
@@ -2466,7 +2395,13 @@ async function doSignUp(){
       authUser=r.data.user;
       // Check if email confirmation is required
       if(!r.data.access_token){
-        // Email verification required
+        // Supabase quietly returns an empty identity list when the email already has an account
+        if(r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){
+          showAuthMsg('An account with this email already exists. Tap Log In and we\'ll email you a login link.','error');
+          setTimeout(()=>switchAuth('login'),2500);
+          return;
+        }
+        // Confirmation email sent
         showVerifyScreen(email);
         return;
       }
@@ -2493,40 +2428,25 @@ async function doSignUp(){
   }catch(e){showAuthMsg('Connection error. Please try again.','error');}
 }
 
-async function doLogin(){
+
+
+async function doMagicLink(){
   const email=document.getElementById('li-email').value.trim();
-  const password=document.getElementById('li-password').value;
-  if(!email){showAuthMsg('Please enter your email.','error');return;}
-  if(!password){showAuthMsg('Please enter your password.','error');return;}
-  showAuthMsg('Logging in…','success');
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthMsg('Please enter your email address.','error');return;}
+  showAuthMsg('Sending your login link…','success');
   try{
-    const r=await supaXHR('/auth/v1/token?grant_type=password','POST',{email,password});
+    const back=encodeURIComponent(location.origin+location.pathname);
+    const r=await supaXHR('/auth/v1/otp?redirect_to='+back,'POST',{email,create_user:false});
     if(r.status===200){
-      authToken=r.data.access_token;
-      authUser=r.data.user;
-      const pr=await supaXHR('/rest/v1/profiles?id=eq.'+authUser.id+'&select=*','GET',null,authToken);
-      const up=pr.data[0]||{};
-      const name=up.name||authUser.user_metadata?.name||email.split('@')[0];
-      const age_group=up.age_group||'18+';
-      const userData={id:authUser.id,email,name,age_group,created_at:authUser.created_at};
-      localStorage.setItem('zibee_token',authToken);
-      localStorage.setItem('zibee_user',JSON.stringify(userData));
-      profile={name,email,ageGroup:age_group};
-      document.getElementById('onboarding').classList.add('hidden');
-      document.getElementById('app').style.display='block';
-      initApp();
+      showAuthMsg('Login link sent! Open the email on this device and tap the link. Check spam if you don\'t see it.','success');
+    }else if(r.status===429){
+      showAuthMsg('Please wait a minute before asking for another link.','error');
     }else{
-      const loginErr=r.data.error_description||r.data.msg||'';
-      if(loginErr.includes('Email not confirmed')){
-        showAuthMsg('Please verify your email first. Check your inbox for a confirmation link.','error');
-      } else if(loginErr.includes('Invalid login')||loginErr.includes('invalid')){
-        showAuthMsg('Incorrect email or password. Please try again.','error');
-      } else {
-        showAuthMsg(loginErr||'Login failed. Please try again.','error');
-      }
+      showAuthMsg('We couldn\'t find an account with that email. Please sign up first.','error');
     }
   }catch(e){showAuthMsg('Connection error. Please try again.','error');}
 }
+
 
 async function doSignOut(){
   try{await supaXHR('/auth/v1/logout','POST',null,authToken);}catch(e){}
@@ -2559,48 +2479,7 @@ function renderProfile(){
 }
 
 
-function checkPwdStrength(pwd){
-  const fill=document.getElementById('pwd-fill');
-  const label=document.getElementById('pwd-label');
-  const resetFill=document.getElementById('pwd-fill-reset');
-  const resetLabel=document.getElementById('pwd-label-reset');
-  if(!fill&&!resetFill)return;
-  // Score based on new requirements: 8+ chars, uppercase, lowercase, number, symbol
-  let score=0;
-  if(pwd.length>=8)score++;
-  if(/[a-z]/.test(pwd))score++;
-  if(/[A-Z]/.test(pwd))score++;
-  if(/[0-9]/.test(pwd))score++;
-  if(/[^A-Za-z0-9]/.test(pwd))score++;
-  const levels=[
-    {w:'0%',c:'transparent',t:'Enter a password'},
-    {w:'25%',c:'#f87171',t:'Too weak'},
-    {w:'50%',c:'#fb923c',t:'Needs uppercase, number & symbol'},
-    {w:'75%',c:'#facc15',t:'Almost there — add a symbol'},
-    {w:'90%',c:'#86efac',t:'Good — add a symbol or number'},
-    {w:'100%',c:'#34d399',t:'Strong ✓'}
-  ];
-  const l=levels[Math.min(score,5)];
-  if(fill){fill.style.width=l.w;fill.style.background=l.c;}
-  if(label){label.textContent=l.t;label.style.color=l.c;}
-  if(resetFill){resetFill.style.width=l.w;resetFill.style.background=l.c;}
-  if(resetLabel){resetLabel.textContent=l.t;resetLabel.style.color=l.c;}
-}
 
-async function doForgotPassword(){
-  const email=document.getElementById('li-email').value.trim();
-  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    showAuthMsg('Please enter your email address first.','error');
-    return;
-  }
-  showAuthMsg('Sending reset link…','success');
-  try{
-    const r=await supaXHR('/auth/v1/recover','POST',{email});
-    showAuthMsg('Password reset link sent! Check your email inbox.','success');
-  }catch(e){
-    showAuthMsg('Could not send reset link. Please try again.','error');
-  }
-}
 
 function showVerifyScreen(email){
   // Replace onboarding content with verify message
@@ -2619,8 +2498,8 @@ function showVerifyScreen(email){
     div.innerHTML=`
       <div class="verify-icon">📬</div>
       <div class="verify-title">Check Your Email</div>
-      <p class="verify-sub">We sent a verification link to<br/><strong style="color:#F5A800;">${email}</strong><br/><br/>Click the link in your email to activate your account then come back to log in.</p>
-      <button class="ob-btn" onclick="switchAuth('login');document.getElementById('verify-screen').remove();document.querySelector('.auth-tabs').style.display='flex';">Back to Log In 📚</button>
+      <p class="verify-sub">We sent a confirmation link to<br/><strong style="color:#F5A800;">${email}</strong><br/><br/>Tap the link in that email to confirm your account. You'll be signed in automatically. Check your spam folder if you don't see it.</p>
+      <button class="ob-btn" onclick="switchAuth('login');document.getElementById('verify-screen').remove();document.querySelector('.auth-tabs').style.display='flex';">Back 📚</button>
     `;
     wrap.appendChild(div);
     // Hide all forms
@@ -2656,7 +2535,14 @@ window.addEventListener('DOMContentLoaded',async()=>{
       try{
         // Always exchange — email links send OTP/hash, not a real JWT
         let sessionToken = null;
-        let vr = await supaXHR('/auth/v1/verify','POST',{token_hash: rawToken, type});
+        let vr;
+        if(rawToken.split('.').length===3){
+          // Emailed login links bring a ready-made session token
+          const ur0=await supaXHR('/auth/v1/user','GET',null,rawToken);
+          vr=(ur0.status===200&&ur0.data.id)?{status:200,data:{access_token:rawToken}}:await supaXHR('/auth/v1/verify','POST',{token_hash: rawToken, type});
+        }else{
+          vr = await supaXHR('/auth/v1/verify','POST',{token_hash: rawToken, type});
+        }
         if(vr.status===200 && vr.data.access_token){
           sessionToken = vr.data.access_token;
         } else {
@@ -2665,32 +2551,11 @@ window.addEventListener('DOMContentLoaded',async()=>{
             sessionToken = vr.data.access_token;
           } else {
             console.log('Verify failed:', vr.data);
-            if(type==='recovery'){
-              document.getElementById('auth-signup-form').style.display='none';
-              document.getElementById('auth-login-form').style.display='none';
-              document.querySelector('.auth-tabs').style.display='none';
-              document.querySelector('.ob-center').style.display='none';
-              document.getElementById('reset-password-screen').style.display='block';
-              const m=document.getElementById('reset-msg');
-              m.textContent='This link has expired. Please request a new password reset.';
-              m.className='auth-msg error';m.style.display='block';
-            }
             return;
           }
         }
 
         authToken = sessionToken;
-
-        if(type==='recovery'){
-          document.getElementById('auth-signup-form').style.display='none';
-          document.getElementById('auth-login-form').style.display='none';
-          document.querySelector('.auth-tabs').style.display='none';
-          document.querySelector('.ob-center').style.display='none';
-          const m=document.getElementById('reset-msg');
-          m.textContent='';m.style.display='none';
-          document.getElementById('reset-password-screen').style.display='block';
-          return;
-        }
 
         // Signup confirmation — fetch user and log in
         const r = await supaXHR('/auth/v1/user','GET',null,authToken);
