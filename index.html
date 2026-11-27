@@ -2430,6 +2430,18 @@ async function doSignUp(){
 
 
 
+// Sends the welcome email (never blocks the app if it fails)
+function sendWelcomeEmail(token){
+  try{
+    const x=new XMLHttpRequest();
+    x.open('POST',SUPA_URL+'/functions/v1/welcome-email',true);
+    x.setRequestHeader('Content-Type','application/json');
+    x.setRequestHeader('apikey',SUPA_KEY);
+    x.setRequestHeader('Authorization','Bearer '+token);
+    x.send('{}');
+  }catch(e){}
+}
+
 async function doMagicLink(){
   const email=document.getElementById('li-email').value.trim();
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthMsg('Please enter your email address.','error');return;}
@@ -2569,6 +2581,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
             await supaXHR('/rest/v1/profiles','POST',
               {id:authUser.id,name,email,age_group,goal:5},authToken
             );
+            sendWelcomeEmail(authToken); // one welcome email after the email is confirmed
           }
           const userData={id:authUser.id,email,name,age_group,created_at:r.data.created_at};
           localStorage.setItem('zibee_token',authToken);
