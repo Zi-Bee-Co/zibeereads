@@ -2414,6 +2414,7 @@ async function doSignUp(){
       document.getElementById('onboarding').classList.add('hidden');
       document.getElementById('app').style.display='block';
       initApp();
+      sendWelcomeEmail(authToken);
     }else{
       const errMsg = r.data.error_description||r.data.msg||r.data.message||'';
       if(errMsg.includes('already registered')||errMsg.includes('already been registered')){
@@ -2438,8 +2439,10 @@ function sendWelcomeEmail(token){
     x.setRequestHeader('Content-Type','application/json');
     x.setRequestHeader('apikey',SUPA_KEY);
     x.setRequestHeader('Authorization','Bearer '+token);
+    x.onload=function(){console.log('welcome-email status',x.status,x.responseText);};
+    x.onerror=function(){console.log('welcome-email network error');};
     x.send('{}');
-  }catch(e){}
+  }catch(e){console.log('welcome-email failed',e);}
 }
 
 async function doMagicLink(){
@@ -2581,8 +2584,10 @@ window.addEventListener('DOMContentLoaded',async()=>{
             await supaXHR('/rest/v1/profiles','POST',
               {id:authUser.id,name,email,age_group,goal:5},authToken
             );
-            sendWelcomeEmail(authToken); // one welcome email after the email is confirmed
           }
+          // One welcome email per account (the server skips it if already sent), whichever way the link logged them in
+          console.log('Requesting welcome email');
+          sendWelcomeEmail(authToken);
           const userData={id:authUser.id,email,name,age_group,created_at:r.data.created_at};
           localStorage.setItem('zibee_token',authToken);
           localStorage.setItem('zibee_user',JSON.stringify(userData));
