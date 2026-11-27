@@ -2452,12 +2452,19 @@ async function doMagicLink(){
   try{
     const back=encodeURIComponent(location.origin+location.pathname);
     const r=await supaXHR('/auth/v1/otp?redirect_to='+back,'POST',{email,create_user:false});
+    console.log('login link response',r.status,r.data);
+    const code=String((r.data&&(r.data.error_code||r.data.code))||'');
+    const msg=String((r.data&&(r.data.msg||r.data.message||r.data.error_description||r.data.error))||'');
     if(r.status===200){
       showAuthMsg('Login link sent! Open the email on this device and tap the link. Check spam if you don\'t see it.','success');
-    }else if(r.status===429){
+    }else if(r.status===429||/rate.?limit|only request this after|seconds/i.test(code+' '+msg)){
       showAuthMsg('Please wait a minute before asking for another link.','error');
-    }else{
+    }else if(/signups? not allowed|user_not_found|otp_disabled|not found/i.test(code+' '+msg)){
       showAuthMsg('We couldn\'t find an account with that email. Please sign up first.','error');
+    }else if(r.status>=500||/sending|smtp|mail/i.test(msg)){
+      showAuthMsg('We couldn\'t send the email right now. Please try again in a few minutes. ('+(msg||r.status)+')','error');
+    }else{
+      showAuthMsg('Couldn\'t send the login link. ('+(msg||('error '+r.status))+')','error');
     }
   }catch(e){showAuthMsg('Connection error. Please try again.','error');}
 }
