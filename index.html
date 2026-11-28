@@ -305,6 +305,16 @@ hr.div{border:none;border-top:1px solid var(–border);margin:20px 0;}
 .rec-author{font-size:12px;font-weight:700;color:#f59e0b;margin-top:2px;}
 .rec-why{font-size:13px;line-height:1.55;color:rgba(255,255,255,.82);margin-top:6px;}
 .rec-get{display:inline-block;margin-top:10px;background:#E7E7E9;color:#1c0a00;font-weight:800;font-size:12px;padding:7px 16px;border-radius:20px;text-decoration:none;}
+
+/* ── PERMANENT SIDE MENU ON COMPUTERS ── */
+@media(min-width:1024px){
+  .drawer{left:0 !important;transition:none;box-shadow:none;z-index:150;}
+  .drawer-overlay{display:none !important;}
+  .hamburger{display:none !important;}
+  body{padding-left:280px;}
+  body:has(#onboarding:not(.hidden)){padding-left:0;}
+  body:has(#onboarding:not(.hidden)) .drawer{display:none;}
+}
 </style>
 
 </head>
@@ -1431,21 +1441,9 @@ const T = {
 const PICKS=[
   {title:"The Star Who Lost Her Shine",author:"Alex Huey Evans",age:"kids",tags:["Confidence","Sports","Emotions"],img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_M0WrRKfYtj95kk2TqSVynrrYs5ULky8xT2dL0pDrPlj5sanApFnfwSdO&s=10",kindle:"https://amzn.to/4v9IhYZ",Hardcover:"https://amzn.to/4dvzxXg"},
   {title:"You Can Do It All",author:"Khairi Williams",age:"kids",tags:["Inspirational","Motivational","Self-Esteem & Perseverance"],img:"https://m.media-amazon.com/images/I/61smx30ixDL._AC_UF1000,1000_QL80_.jpg",paperback:"https://amzn.to/49nApL0"},
-  {title:"The BFG",author:"Roald Dahl",age:"kids",tags:["Fantasy","Adventure"],img:"https://m.media-amazon.com/images/I/710AuUAKAdL._AC_UF1000,1000_QL80_.jpg",audiobook:"https://amzn.to/4wJTfWT",kindle:"https://amzn.to/4txMynW",paperback:"https://amzn.to/4uJh9zN"},
-  {title:"Diary of a Wimpy Kid",author:"Jeff Kinney",age:"kids",tags:["Humor","School"],img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP7TewrjLIdOdjZFDP6LyEVsLl8c8bS41keKy5A1p6gMufTk1mS8lmSXKi&s=10",audiobook:"https://amzn.to/4d4ebjq",kindle:"https://amzn.to/3PFsrWO",paperback:"https://amzn.to/4u9YInS"},
-  {title:"Stuart Little",author:"E.B. White",age:"kids",tags:["Adventure","Animals"],img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHDUFOJ1q18sMdxulOKEiuj3HNLhDpjLQIwTxqN4E9GGO9haf4jrOttuM&s=10",audiobook:"https://amzn.to/4900kIu",kindle:"https://amzn.to/4noe7hQ",paperback:"https://amzn.to/3R6Nli7"},
-  {title:"James and the Giant Peach",author:"Roald Dahl",age:"kids",tags:["Fantasy","Quirky"],img:"https://cdn2.penguin.com.au/covers/original/9780241558331.jpg",audiobook:"https://amzn.to/4uKYCmv",kindle:"https://amzn.to/4ughsCw",paperback:"https://amzn.to/4ttvjUz"},
-  {title:"Pippi Longstocking",author:"Astrid Lindgren",age:"kids",tags:["Classic","Funny"],img:"https://m.media-amazon.com/images/I/81oUkvX7UbL._AC_UF1000,1000_QL80_.jpg",audiobook:"https://amzn.to/4d9ybBa",kindle:"https://amzn.to/4dkH5uj",paperback:"https://amzn.to/42xytM4"},
   {title:"Feathers of Wisdom",author:"Leigh Podgorski",age:"teen",tags:["    Indigenous Cultural Heritage"," Women’s History and Leadership"],img:"https://m.media-amazon.com/images/I/71wuHiWE0-L._AC_UF1000,1000_QL80_.jpg",kindle:"https://amzn.to/43s24XH",Hardcover:"https://amzn.to/4nIUkK8"},
   {title:"Love Ballad",author:"Gary Balanoff",age:"teen",tags:["Contemporary","Romance","Comedy"],img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEvhQ-42hWYOCnacgGhrmaJhRKkslcumfDIfYOhJbCnw&s",kindle:"https://amzn.to/49tIvSt",paperback:"https://amzn.to/4nVcSa4",Hardcover:"https://amzn.to/49nJ93S"},
   {title:"The Prison of Thought: A Journey Out of the Cycle of Overthinking",author:"Sandra Rettab",age:"teen",tags:["Psychology self-help","Personal development"],img:"https://m.media-amazon.com/images/I/61BDVKs3BXL._UF1000,1000_QL80_.jpg",kindle:"https://www.amazon.com/dp/B0GCHC2SGZ",paperback:"https://www.amazon.com/dp/B0H1W6L8XZ?th=1&psc=1"},
-   {title:"Queens Quarter Part 1",author:"Lizz W",age:"teen",tags:["Sisterhood","Courage","Contemporary"],img:"https://m.media-amazon.com/images/I/71M3kFQntxL._SY522_.jpg",audiobook:"",kindle:"https://amzn.to/4drI3VK"},
-	{title:"Queens Quarter Part 2",author:"Lizz W",age:"teen",tags:["Sisterhood","Courage","Contemporary"],img:"https://m.media-amazon.com/images/I/71FQD4lir9L._SY522_.jpg",audiobook:"",kindle:"https://amzn.to/4wwm88I"},
-	{title:"Queens Quarter Part 3",author:"Lizz W",age:"teen",tags:["Sisterhood","Courage","Contemporary"],img:"https://m.media-amazon.com/images/I/71e-0AJcgYL._SY522_.jpg",audiobook:"",kindle:"https://amzn.to/4wNOZ8x"},
-  {title:"Wonder",author:"R.J. Palacio",age:"teen",tags:["Emotional","Kindness"],img:"https://upload.wikimedia.org/wikipedia/en/thumb/0/03/Wonder_Cover_Art.png/250px-Wonder_Cover_Art.png",audiobook:"https://amzn.to/4urBdqR",kindle:"#",paperback:"#"},
-  {title:"The Giver",author:"Lois Lowry",age:"teen",tags:["Dystopian","Sci-Fi"],img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTnpYkuffZwnb9efMwVum4jomAHOUL18yZVAdx-RCvEBkUtnU_RITOHRg&s=10",audiobook:"https://amzn.to/4ePewI9",kindle:"https://amzn.to/4tvVOss",paperback:"https://amzn.to/4duytlg"},
-  {title:"Hatchet",author:"Gary Paulsen",age:"teen",tags:["Survival","Adventure"],img:"https://m.media-amazon.com//images/I/71CCsU8HiTL._AC_UF1000,1000_QL80_.jpg",audiobook:"https://amzn.to/4fgmkTd",kindle:"https://amzn.to/4dniy82",paperback:"https://amzn.to/4tv9N1S"},
-  {title:"The Phantom Tollbooth",author:"Norton Juster",age:"teen",tags:["Fantasy","Funny"],img:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1558858485i/378.jpg",audiobook:"https://amzn.to/4d9JpWw",kindle:"https://amzn.to/4dolGAG",paperback:"https://amzn.to/435XIoY"},
   {title:"The Prison of Thought: A Journey Out of the Cycle of Overthinking",author:"Sandra Rettab",age:"adult",tags:["Psychology self-help","Personal development"],img:"https://m.media-amazon.com/images/I/61BDVKs3BXL._UF1000,1000_QL80_.jpg",kindle:"https://www.amazon.com/dp/B0GCHC2SGZ",paperback:"https://www.amazon.com/dp/B0H1W6L8XZ?th=1&psc=1"},
   {title:"The Remnant Within",author:"MK J",age:"adult",tags:["Psychological thriller","Sci-fi "],img:"https://m.media-amazon.com/images/I/71m6tToof8L._UF350,350_QL50_.jpg",kindle:"https://www.amazon.com/dp/B0H22DC8QG",paperback:"https://www.amazon.com/dp/B0H23LR66C?th=1&psc=1",Hardcover:"https://www.amazon.com/dp/B0H3GWD9HS?th=1&psc=1"},
   {title:"Between the Lines",author:"Maya O'Neill",age:"adult",tags:["Cozy mystery","Women's fiction"],img:"https://m.media-amazon.com/images/I/81wKNF-djaL.jpg",kindle:"https://www.amazon.com/Between-Lines-women-killer-friend-ebook/dp/B0GQCZSHXT/ref=books_amazonstores_m_mfs_author_smart_catalog_0?_encoding=UTF8&pd_rd_i=B0GQCZSHXT&pd_rd_w=Ib9Tu&content-id=amzn1.sym.0f6800d6-c0f7-4cc4-9fe4-a8d57d8d7ad6&pf_rd_p=0f6800d6-c0f7-4cc4-9fe4-a8d57d8d7ad6&pf_rd_r=142-2830629-0821247&pd_rd_wg=PrEYp&pd_rd_r=a9a090b6-ebb5-459b-92fd-3b74e0605774"},
